@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Sign in • CCHKER</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .brand img {
+      height: 152px;
+      width: auto;
+      margin-bottom: 8px;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 32px 16px 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 24px 28px 24px;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    h1 {
+      margin: 0 0 8px 0;
+      font-size: 22px;
+      text-align: center;
+    }
+
+    .field {
+      margin-top: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+    }
+
+    .btn {
+      margin-top: 16px;
+      width: 100%;
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .error {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #b91c1c;
+      text-align: center;
+    }
+
+    .hint {
+      margin-top: 10px;
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    a.link {
+      color: var(--primary);
+      text-decoration: none;
+      font-size: 13px;
+    }
+
+    a.link:hover {
+      text-decoration: underline;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 10px 0 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <img src="/static/img/logo.png" alt="CCHKER Logo">
+        <div class="header-title">Welcome to CCHKER</div>
+        <div class="header-subtitle">The web-app for bulk Companies House checks</div>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="card">
+        <h1>Sign in</h1>
+        <p style="font-size: 13px; color: var(--text-muted); margin-top: 2px; text-align:center;">
+          Enter your credentials to access <strong>CCHKER</strong>.
+        </p>
+
+        {% if error %}
+          <div class="error">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" action="/login">
+          <div class="field">
+            <label for="username">Username</label>
+            <input id="username" name="username" type="text" autocomplete="username" required value="admin">
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required value="admin123">
+          </div>
+
+          <button type="submit" class="btn">Sign in</button>
+        </form>
+
+        <div class="hint">
+          Don’t have an account yet?
+          <a href="/register" class="link">Register here</a>.<br>
+          Demo user: <code>admin</code> / <code>admin123</code> (set in <code>app.py</code>).
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      Prototype tool – not a substitute for full due-diligence.
+    </footer>
+  </div>
+</body>
+</html>

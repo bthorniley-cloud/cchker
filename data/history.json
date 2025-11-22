@@ -1,0 +1,266 @@
+[
+  {
+    "id": 2,
+    "timestamp": "2025-11-22T09:15:08.049212",
+    "timestamp_str": "2025-11-22 09:15",
+    "filename": "v.001.csv",
+    "num_companies": 13,
+    "risk_summary": {
+      "OK": 13,
+      "WARN": 0,
+      "HIGH": 0,
+      "UNKNOWN": 0
+    },
+    "rows": [
+      {
+        "company_number": "00459637",
+        "name": "BROOK STREET (UK) LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "Capital Court, 30 Windsor Street, Uxbridge, UB8 1AB",
+        "date_of_creation": "1948-10-06",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00459637"
+      },
+      {
+        "company_number": "00593232",
+        "name": "ADECCO UK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "10 Bishops Square, London, E1 6EG",
+        "date_of_creation": "1957-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00593232"
+      },
+      {
+        "company_number": "00593232",
+        "name": "ADECCO UK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "10 Bishops Square, London, E1 6EG",
+        "date_of_creation": "1957-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00593232"
+      },
+      {
+        "company_number": "00593232",
+        "name": "ADECCO UK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "10 Bishops Square, London, E1 6EG",
+        "date_of_creation": "1957-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00593232"
+      },
+      {
+        "company_number": "00593232",
+        "name": "ADECCO UK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "10 Bishops Square, London, E1 6EG",
+        "date_of_creation": "1957-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00593232"
+      },
+      {
+        "company_number": "00641659",
+        "name": "BLUE ARROW LTD.",
+        "status": "active",
+        "risk": "OK",
+        "address": "33 Soho Square, London, W1D 3QU",
+        "date_of_creation": "1959-11-10",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00641659"
+      },
+      {
+        "company_number": "00867999",
+        "name": "CASTLE EMPLOYMENT AGENCY LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "15 York Place, Scarborough, YO11 2NP",
+        "date_of_creation": "1966-01-03",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00867999"
+      },
+      {
+        "company_number": "00874026",
+        "name": "ANDERSELITE LTD",
+        "status": "active",
+        "risk": "OK",
+        "address": "Adamson House, Centenary Way, Salford, M50 1RD",
+        "date_of_creation": "1966-03-16",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00874026"
+      },
+      {
+        "company_number": "00941995",
+        "name": "CAMPION WILLCOCKS LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "55 Station Road, Beaconsfield, HP9 1QL",
+        "date_of_creation": "1968-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00941995"
+      },
+      {
+        "company_number": "00943935",
+        "name": "CAPGEMINI UK PLC",
+        "status": "active",
+        "risk": "OK",
+        "address": "95 Queen Victoria Street, London, EC4V 4HN",
+        "date_of_creation": "1968-12-10",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00943935"
+      },
+      {
+        "company_number": "00975677",
+        "name": "HAYS SPECIALIST RECRUITMENT LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "4th Floor 20 Triton Street, London, NW1 3BF",
+        "date_of_creation": "1970-03-25",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00975677"
+      },
+      {
+        "company_number": "01127281",
+        "name": "PLUSWORK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "1st Floor Cloister House Riverside, New Bailey Street, Manchester, M3 5FS",
+        "date_of_creation": "1973-08-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/01127281"
+      },
+      {
+        "company_number": "01193985",
+        "name": "SGS UNITED KINGDOM LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "Rossmore Business Park, Ellesmere Port, South Wirral, CH65 3EN",
+        "date_of_creation": "1974-12-16",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/01193985"
+      }
+    ]
+  },
+  {
+    "id": 1,
+    "timestamp": "2025-11-22T09:13:04.546272",
+    "timestamp_str": "2025-11-22 09:13",
+    "filename": "v.001.csv",
+    "num_companies": 13,
+    "risk_summary": {
+      "OK": 13,
+      "WARN": 0,
+      "HIGH": 0,
+      "UNKNOWN": 0
+    },
+    "rows": [
+      {
+        "company_number": "00459637",
+        "name": "BROOK STREET (UK) LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "Capital Court, 30 Windsor Street, Uxbridge, UB8 1AB",
+        "date_of_creation": "1948-10-06",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00459637"
+      },
+      {
+        "company_number": "00593232",
+        "name": "ADECCO UK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "10 Bishops Square, London, E1 6EG",
+        "date_of_creation": "1957-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00593232"
+      },
+      {
+        "company_number": "00593232",
+        "name": "ADECCO UK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "10 Bishops Square, London, E1 6EG",
+        "date_of_creation": "1957-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00593232"
+      },
+      {
+        "company_number": "00593232",
+        "name": "ADECCO UK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "10 Bishops Square, London, E1 6EG",
+        "date_of_creation": "1957-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00593232"
+      },
+      {
+        "company_number": "00593232",
+        "name": "ADECCO UK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "10 Bishops Square, London, E1 6EG",
+        "date_of_creation": "1957-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00593232"
+      },
+      {
+        "company_number": "00641659",
+        "name": "BLUE ARROW LTD.",
+        "status": "active",
+        "risk": "OK",
+        "address": "33 Soho Square, London, W1D 3QU",
+        "date_of_creation": "1959-11-10",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00641659"
+      },
+      {
+        "company_number": "00867999",
+        "name": "CASTLE EMPLOYMENT AGENCY LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "15 York Place, Scarborough, YO11 2NP",
+        "date_of_creation": "1966-01-03",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00867999"
+      },
+      {
+        "company_number": "00874026",
+        "name": "ANDERSELITE LTD",
+        "status": "active",
+        "risk": "OK",
+        "address": "Adamson House, Centenary Way, Salford, M50 1RD",
+        "date_of_creation": "1966-03-16",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00874026"
+      },
+      {
+        "company_number": "00941995",
+        "name": "CAMPION WILLCOCKS LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "55 Station Road, Beaconsfield, HP9 1QL",
+        "date_of_creation": "1968-11-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00941995"
+      },
+      {
+        "company_number": "00943935",
+        "name": "CAPGEMINI UK PLC",
+        "status": "active",
+        "risk": "OK",
+        "address": "95 Queen Victoria Street, London, EC4V 4HN",
+        "date_of_creation": "1968-12-10",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00943935"
+      },
+      {
+        "company_number": "00975677",
+        "name": "HAYS SPECIALIST RECRUITMENT LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "4th Floor 20 Triton Street, London, NW1 3BF",
+        "date_of_creation": "1970-03-25",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/00975677"
+      },
+      {
+        "company_number": "01127281",
+        "name": "PLUSWORK LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "1st Floor Cloister House Riverside, New Bailey Street, Manchester, M3 5FS",
+        "date_of_creation": "1973-08-07",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/01127281"
+      },
+      {
+        "company_number": "01193985",
+        "name": "SGS UNITED KINGDOM LIMITED",
+        "status": "active",
+        "risk": "OK",
+        "address": "Rossmore Business Park, Ellesmere Port, South Wirral, CH65 3EN",
+        "date_of_creation": "1974-12-16",
+        "ch_url": "https://find-and-update.company-information.service.gov.uk/company/01193985"
+      }
+    ]
+  }
+]

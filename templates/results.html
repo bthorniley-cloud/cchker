@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Check Results • Companies Checker</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --border: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+      --risk-ok: #e6ffed;
+      --risk-warn: #fffbe6;
+      --risk-high: #ffe6e6;
+      --risk-unknown: #f3f4f6;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+    }
+
+    .page {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header Layout */
+    .header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand img {
+      height: 152px;
+      width: auto;
+      margin-bottom: 6px;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Centered Navigation */
+    .nav-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Modern 3D Buttons */
+    .nav-btn {
+      background: linear-gradient(180deg, #ffffff, #e5e7eb);
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+      text-decoration: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(180deg, #f9fafb, #e0e7ff);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .nav-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* Logout Button */
+    .nav-btn.logout {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      color: white;
+      border: none;
+    }
+
+    .nav-btn.logout:hover {
+      background: linear-gradient(180deg, #f87171, #b91c1c);
+      box-shadow: 0 6px 12px rgba(239,68,68,0.4);
+    }
+
+    .content {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 32px 16px 40px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      padding: 20px 24px 24px;
+      max-width: 1100px;
+      width: 100%;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    h1 { margin: 0 0 8px 0; font-size: 22px; }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left { font-size: 13px; color: var(--text-muted); }
+
+    .btn, .link-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s ease, transform 0.05s ease;
+    }
+
+    .btn:hover, .link-btn:hover { background: var(--primary-dark); }
+    .btn:active, .link-btn:active { transform: translateY(1px); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 13px;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f9fafb;
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-muted);
+    }
+
+    .risk-OK { background: var(--risk-ok); }
+    .risk-WARN { background: var(--risk-warn); }
+    .risk-HIGH { background: var(--risk-high); }
+    .risk-UNKNOWN { background: var(--risk-unknown); }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    .badge-OK { background: #16a34a1a; color: #15803d; border: 1px solid #16a34a33; }
+    .badge-WARN { background: #fbbf241a; color: #b45309; border: 1px solid #fbbf2433; }
+    .badge-HIGH { background: #ef44441a; color: #b91c1c; border: 1px solid #ef444433; }
+    .badge-UNKNOWN { background: #e5e7eb; color: #4b5563; border: 1px solid #d1d5db; }
+
+    .footer { text-align: center; font-size: 11px; color: var(--text-muted); padding: 10px 0 18px; }
+    .error { color: #b91c1c; font-size: 14px; margin-top: 12px; }
+    .meta { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    .link-ch { color: var(--primary); text-decoration: none; font-weight: 500; }
+    .link-ch:hover { text-decoration: underline; }
+
+    .risk-legend { margin-top: 6px; margin-bottom: 4px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px; align-items: center; }
+    .risk-chip { border: none; background: transparent; padding: 3px 8px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; cursor: pointer; font-size: 13px; color: var(--text-muted); }
+    .risk-chip:hover { background: #e5e7eb; }
+    .risk-chip.active { background: #e5e7eb; color: #111827; font-weight: 600; }
+    .risk-dot { width: 10px; height: 10px; border-radius: 999px; display: inline-block; }
+    .risk-dot-ALL { background: #6b7280; }
+    .risk-dot-OK { background: #22c55e; }
+    .risk-dot-WARN { background: #facc15; }
+    .risk-dot-HIGH { background: #ef4444; }
+    .risk-dot-UNKNOWN { background: #a855f7; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand">
+        <img src="/static/img/logo.png" alt="CCHKER Logo">
+        <div class="header-subtitle">Live Companies House Status – Bulk Check</div>
+      </div>
+
+      <nav class="nav-center">
+        <a href="/" class="nav-btn">Upload</a>
+        <a href="/dashboard" class="nav-btn">Dashboard</a>
+        <a href="/history" class="nav-btn">History</a>
+        <a href="/logout" class="nav-btn logout">Logout</a>
+      </nav>
+    </header>
+
+    <main class="content" id="resultsSection">
+      <div class="card">
+        <h1>Check Results</h1>
+
+        <div class="toolbar">
+          <div class="toolbar-left">
+            {% if meta %}
+              {% set rc = meta.risk_summary %}
+              <div class="risk-legend">
+                <button type="button" class="risk-chip active" data-risk-chip data-risk="">
+                  <span class="risk-dot risk-dot-ALL"></span>
+                  All: {{ meta.num_companies }}
+                </button>
+                <button type="button" class="risk-chip" data-risk-chip data-risk="OK">
+                  <span class="risk-dot risk-dot-OK"></span>
+                  OK: {{ rc.OK }}
+                </button>
+                <button type="button" class="risk-chip" data-risk-chip data-risk="WARN">
+                  <span class="risk-dot risk-dot-WARN"></span>
+                  WARN: {{ rc.WARN }}
+                </button>
+                <button type="button" class="risk-chip" data-risk-chip data-risk="HIGH">
+                  <span class="risk-dot risk-dot-HIGH"></span>
+                  HIGH: {{ rc.HIGH }}
+                </button>
+                <button type="button" class="risk-chip" data-risk-chip data-risk="UNKNOWN">
+                  <span class="risk-dot risk-dot-UNKNOWN"></span>
+                  UNKNOWN: {{ rc.UNKNOWN }}
+                </button>
+              </div>
+            {% elif rows %}
+              <p class="meta">Showing {{ rows|length }} companies</p>
+            {% else %}
+              <p class="meta">No companies to show</p>
+            {% endif %}
+          </div>
+
+          <div>
+            <a href="/" class="nav-btn">← Back to Upload</a>
+            {% if rows and not error and meta %}
+              <form method="get" action="/history/{{ meta.id }}/download" style="display:inline-block; margin-left: 8px;">
+                <button type="submit" class="btn">Download CSV</button>
+              </form>
+              <button id="exportPDF" type="button" class="btn" style="margin-left:8px;">📄 Export PDF</button>
+            {% endif %}
+          </div>
+        </div>
+
+        {% if error %}
+          <p class="error">{{ error }}</p>
+        {% else %}
+          <table id="results-table">
+            <thead>
+              <tr>
+                <th>Company #</th>
+                <th>Name</th>
+                <th>Status</th>
+                <th>Risk</th>
+                <th>Incorporated</th>
+                <th>Address</th>
+                <th>Companies House</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for row in rows %}
+                <tr class="risk-{{ row.risk }}" data-risk="{{ row.risk|lower }}">
+                  <td>{{ row.company_number }}</td>
+                  <td>{% if row.ch_url %}<a href="{{ row.ch_url }}" target="_blank" class="link-ch">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}</td>
+                  <td>{{ row.status }}</td>
+                  <td><span class="badge badge-{{ row.risk }}">{{ row.risk }}</span></td>
+                  <td>{{ row.date_of_creation or "-" }}</td>
+                  <td>{{ row.address }}</td>
+                  <td>{% if row.ch_url %}<a href="{{ row.ch_url }}" target="_blank" rel="noopener" class="btn" style="padding:3px 8px;font-size:12px;">Open</a>{% else %}-{% endif %}</td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% endif %}
+      </div>
+    </main>
+
+    <footer class="footer">Prototype tool – not a substitute for full due-diligence.</footer>
+  </div>
+
+  <script>
+    // PDF Export
+    document.getElementById("exportPDF")?.addEventListener("click", async () => {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF("p", "pt", "a4");
+      const section = document.getElementById("resultsSection");
+      const canvas = await html2canvas(section, { scale: 2 });
+      const imgData = canvas.toDataURL("image/png");
+      const imgWidth = 550;
+      const pageHeight = 780;
+      const imgHeight = canvas.height * imgWidth / canvas.width;
+      let heightLeft = imgHeight;
+      let position = 0;
+      pdf.addImage(imgData, "PNG", 25, position + 20, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, "PNG", 25, position + 20, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+      pdf.save("companies_results.pdf");
+    });
+
+    // Filter Logic
+    (function () {
+      const table = document.getElementById("results-table");
+      if (!table) return;
+      const rows = Array.from(table.querySelectorAll("tbody tr"));
+      const riskChips = Array.from(document.querySelectorAll("[data-risk-chip]"));
+      let riskFilter = "";
+
+      function normalise(text) { return (text || "").toString().toLowerCase().trim(); }
+
+      function applyFilters() {
+        rows.forEach((row) => {
+          const rowRisk = normalise(row.dataset.risk);
+          row.style.display = !riskFilter || rowRisk === riskFilter ? "" : "none";
+        });
+      }
+
+      riskChips.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          riskFilter = (btn.dataset.risk || "").toLowerCase();
+          riskChips.forEach((b) => b.classList.toggle("active", b === btn));
+          applyFilters();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

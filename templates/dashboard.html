@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Dashboard • Companies Checker</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f3f4f6;
+      --border: #e5e7eb;
+      --text-main: #111827;
+      --text-muted: #6b7280;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      margin: 0;
+      color: var(--text-main);
+    }
+
+    /* Header Layout */
+    .header {
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .brand img {
+      height: 152px;
+      width: auto;
+      margin-bottom: 6px;
+    }
+
+    .header-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Centered Navigation */
+    .nav-center {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 16px;
+    }
+
+    /* Spacer for balance */
+    .spacer {
+      width: 152px;
+    }
+
+    /* Modern 3D Buttons */
+    .nav-btn {
+      background: linear-gradient(180deg, #ffffff, #e5e7eb);
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #111827;
+      text-decoration: none;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      background: linear-gradient(180deg, #f9fafb, #e0e7ff);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+    }
+
+    .nav-btn:active {
+      transform: translateY(1px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    }
+
+    /* Logout button */
+    .nav-btn.logout {
+      background: linear-gradient(180deg, #ef4444, #b91c1c);
+      color: white;
+      border: none;
+    }
+
+    .nav-btn.logout:hover {
+      background: linear-gradient(180deg, #f87171, #b91c1c);
+      box-shadow: 0 6px 12px rgba(239,68,68,0.4);
+    }
+
+    /* Export button on right */
+    #exportPDF {
+      background: var(--primary);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      transition: background-color 0.2s;
+    }
+
+    #exportPDF:hover {
+      background: var(--primary-dark);
+    }
+
+    /* Content Layout */
+    .content {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      padding: 32px;
+      max-width: 1200px;
+      margin: 0 auto;
+      align-items: flex-start;
+    }
+
+    .left-column {
+      flex: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .right-column {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .chart-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.06);
+    }
+
+    .chart-card canvas {
+      max-height: 250px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 6px 8px;
+      text-align: left;
+    }
+
+    th {
+      background: #f9fafb;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .summary-wrapper {
+      flex: 1;
+      overflow-y: auto;
+      max-height: 300px;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 #f1f5f9;
+    }
+
+    .summary-wrapper::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .summary-wrapper::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 6px;
+    }
+
+    .reset-link {
+      display: inline-block;
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .reset-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="brand">
+      <img src="/static/img/logo.png" alt="CCHKER Logo">
+      <div class="header-subtitle">Live Companies House Status – Bulk Check</div>
+    </div>
+
+    <nav class="nav-center">
+      <a href="/" class="nav-btn">Upload</a>
+      <a href="/dashboard" class="nav-btn">Dashboard</a>
+      <a href="/history" class="nav-btn">History</a>
+      <a href="/logout" class="nav-btn logout">Logout</a>
+    </nav>
+
+    <button id="exportPDF">📄 Export PDF</button>
+  </header>
+
+  <main id="dashboardContent" class="content">
+    <div class="left-column">
+      <div class="chart-card">
+        <h2>Risk Distribution</h2>
+        <canvas id="riskChart"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h2>Status Overview</h2>
+        <canvas id="statusChart"></canvas>
+      </div>
+    </div>
+
+    <div class="right-column">
+      <div class="chart-card">
+        <h3>Summary <a class="reset-link" id="resetFilters">↺ Reset Filters</a></h3>
+        <div class="summary-wrapper">
+          <table id="summaryTable">
+            <thead>
+              <tr>
+                <th>Company #</th>
+                <th>Name</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="summary-body"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="chart-card">
+        <h3>Risk Legend</h3>
+        <table id="risk-legend" style="width:100%; font-size:14px; cursor:pointer;">
+          <tr data-risk="OK"><td>🟩 <strong>Active Companies</strong></td><td style="text-align:right;" id="ok-count">0</td></tr>
+          <tr data-risk="HIGH"><td>🟥 <strong>Dissolved or Closed</strong></td><td style="text-align:right;" id="high-count">0</td></tr>
+          <tr data-risk="WARN"><td>⚠️ <strong>Warn (Under Administration or Insolvency)</strong></td><td style="text-align:right;" id="warn-count">0</td></tr>
+          <tr data-risk="UNKNOWN"><td>❔ <strong>Unknown</strong></td><td style="text-align:right;" id="unknown-count">0</td></tr>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const riskData = JSON.parse('{{ total_by_risk | tojson | safe }}');
+    const statusData = JSON.parse('{{ total_by_status | tojson | safe }}');
+    const allCompanies = JSON.parse(`{{ all_companies | default([]) | tojson | safe }}`);
+
+    const riskColors = { OK: '#22c55e', WARN: '#facc15', HIGH: '#ef4444', UNKNOWN: '#a855f7' };
+
+    const riskCtx = document.getElementById('riskChart');
+    const riskChart = new Chart(riskCtx, {
+      type: 'pie',
+      data: {
+        labels: Object.keys(riskData),
+        datasets: [{
+          data: Object.values(riskData),
+          backgroundColor: Object.keys(riskData).map(k => riskColors[k] || '#d1d5db'),
+          borderColor: '#fff',
+          borderWidth: 2
+        }]
+      },
+      options: { plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, pointStyle: 'circle' } } } }
+    });
+
+    const statusCtx = document.getElementById('statusChart');
+    const statusChart = new Chart(statusCtx, {
+      type: 'bar',
+      data: {
+        labels: Object.keys(statusData),
+        datasets: [{
+          label: 'Companies',
+          data: Object.values(statusData),
+          backgroundColor: Object.keys(statusData).map(status => {
+            const lower = status.toLowerCase();
+            if (lower.includes('active')) return '#22c55e';
+            if (lower.includes('dissolved')) return '#ef4444';
+            if (lower.includes('liquidation') || lower.includes('insolvency')) return '#facc15';
+            return '#60a5fa';
+          })
+        }]
+      },
+      options: { scales: { y: { beginAtZero: true } }, plugins: { legend: { display: false } } }
+    });
+
+    const summaryBody = document.getElementById('summary-body');
+
+    function showAllCompanies() {
+      summaryBody.innerHTML = '';
+      allCompanies.forEach(c => {
+        const row = document.createElement('tr');
+        const bg = c.risk === 'OK' ? '#dcfce7' : c.risk === 'HIGH' ? '#fee2e2' : c.risk === 'WARN' ? '#fef9c3' : '#ede9fe';
+        row.style.backgroundColor = bg;
+        row.innerHTML = `<td>${c.company_number}</td><td>${c.name}</td><td>${c.status}</td>`;
+        summaryBody.appendChild(row);
+      });
+    }
+
+    function filterByRisk(riskLabel) {
+      const filtered = allCompanies.filter(c => c.risk === riskLabel);
+      summaryBody.innerHTML = filtered.length ? '' : `<tr><td colspan='3'>No companies found for ${riskLabel}</td></tr>`;
+      filtered.forEach(c => {
+        const row = document.createElement('tr');
+        const bg = c.risk === 'OK' ? '#dcfce7' : c.risk === 'HIGH' ? '#fee2e2' : c.risk === 'WARN' ? '#fef9c3' : '#ede9fe';
+        row.style.backgroundColor = bg;
+        row.innerHTML = `<td>${c.company_number}</td><td>${c.name}</td><td>${c.status}</td>`;
+        summaryBody.appendChild(row);
+      });
+    }
+
+    document.getElementById('resetFilters').addEventListener('click', () => showAllCompanies());
+    document.querySelectorAll('#risk-legend tr').forEach(row => row.addEventListener('click', () => filterByRisk(row.dataset.risk)));
+    showAllCompanies();
+
+    document.getElementById("exportPDF").addEventListener("click", async () => {
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF("p", "pt", "a4");
+      const element = document.getElementById("dashboardContent");
+
+      const canvas = await html2canvas(element, { scale: 2 });
+      const imgData = canvas.toDataURL("image/png");
+
+      const imgWidth = 550;
+      const pageHeight = 780;
+      const imgHeight = canvas.height * imgWidth / canvas.width;
+      let heightLeft = imgHeight;
+      let position = 0;
+
+      pdf.addImage(imgData, "PNG", 25, position + 20, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, "PNG", 25, position + 20, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+
+      pdf.save("dashboard_report.pdf");
+    });
+  </script>
+</body>
+</html>
